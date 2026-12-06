@@ -38,6 +38,8 @@ Gamestate = require('lib.hump.gamestate')
 -- Game states --
 require('src.states.Menu')
 require('src.states.Game')
+require('src.states.LevelUp')
+require('src.states.GameOver')
 
 -- Classes --
 require('src.Player')

@@ -12,11 +12,16 @@
 Player = Class{}
 
 
-function Player:init(world, size) -- Constructor takes a physics world
+function Player:init(world, size, health, immune) -- Constructor takes a physics world
     self.x = love.graphics.getWidth() / 2
     self.y = love.graphics.getHeight() / 2
     self.radius = size / 2
     self.angle = math.rad(90)
+    self.health = health or 3
+    self.maxHealth = 3
+    self.immune = immune or false
+    self.immuneTimer = 0
+    self.destroyed = false
     self.body = love.physics.newPolygonBody(world, "dynamic", 
         self.x + ((4 / 3) * self.radius) * math.cos(self.angle),
         self.y - ((4 / 3) * self.radius) * math.sin(self.angle),
@@ -28,44 +33,42 @@ function Player:init(world, size) -- Constructor takes a physics world
     self.body:setUserData("player")
 end
 
-function Player:move(direction)
-    local dx = math.cos(self.body:getAngle() + math.rad(90))
-    local dy = math.sin(self.body:getAngle() + math.rad(90))
-    local forwardForce = 500
-    local angle = self.body:getAngle()
-    --print("Movement vector: (" .. dx .. ", " .. dy .. ")")
-    if direction == "up" then
-        self.body:applyForce(-dx * forwardForce, dy * -forwardForce)
-        --self.body:applyForce(0, 500)
-    elseif direction == "down" then
-        self.body:applyForce(-dx * -forwardForce, dy * forwardForce)
-        --self.body:applyForce(0, -500)
-    elseif direction == "left" then
-        self.body:setAngularVelocity(0)
-        self.body:setAngle(angle - 15 * love.timer.getDelta())
-        --self.body:applyForce(-500, 0)
-    elseif direction == "right" then
-        self.body:setAngularVelocity(0)
-        self.body:setAngle(angle + 15 * love.timer.getDelta())
-        --self.body:applyForce(500, 0)
-    end
+function Player:destroy()
+    self.destroyed = true
+    self.body:destroy()
 end
 
-
-function Player:update(dt)
+function Player:update(dt, hit)
+    if self.destroyed then
+        return
+    end
     self.x, self.y = self.body:getPosition()
     self.angle = self.body:getAngle()
-    --print("Player position: (" .. self.x .. ", " .. self.y .. ")")
-    local pAngle = math.deg(self.angle)
-    if pAngle < 0 then
-        pAngle = pAngle + 360
-    elseif pAngle > 360 then
-        pAngle = pAngle - 360
+    if hit and not self.immune then
+        self.health = self.health - 1
+        print("Player:Player hit! Health: " .. tostring(self.health))
+        if self.health < 1 then
+            print("Player:Game Over!")
+            return true -- Indicate that the player has been destroyed
+            -- Handle game over logic here (e.g., transition to a game over state)
+        else
+            self.immune = true
+            self.immuneTimer = 10
+        end 
     end
-    --print("Player angle: " .. pAngle)
+    if self.immune then
+        self.immuneTimer = self.immuneTimer - dt
+        if self.immuneTimer <= 0 then
+            self.immune = false
+            print("Player:Player is no longer immune.")
+        end
+    end
 end
 
 function Player:render()
+    if self.destroyed then
+        return
+    end
     if self.body:getX() < 0 then
         self.body:setX(love.graphics.getWidth())
     elseif self.body:getX() > love.graphics.getWidth() then
@@ -76,7 +79,6 @@ function Player:render()
     elseif self.body:getY() > love.graphics.getHeight() then
         self.body:setY(1)
     end
-
     love.graphics.polygon("line", self.body:getWorldPoints(self.body:getShape():getPoints()))
     if debugging then
         love.graphics.setColor(212/255,48/255,2/255)
@@ -99,9 +101,30 @@ function Player:render()
         love.graphics.setColor(52/255,210/255,235/255)
         love.graphics.points(self.x - self.radius * ((2 / 3) * math.cos(math.rad(90)) - math.sin(math.rad(90))),
         self.y + self.radius * ((2 / 3) * math.sin(math.rad(90)) + math.cos(math.rad(90))))
-        
         love.graphics.setColor(1,1,1)
+        end
+end
+
+function Player:move(direction)
+    if self.destroyed then
+        return
+    end
+    local dx = math.cos(self.body:getAngle() + math.rad(90))
+    local dy = math.sin(self.body:getAngle() + math.rad(90))
+    local forwardForce = 500
+    local angle = self.body:getAngle()
+    if direction == "up" then
+        self.body:applyForce(-dx * forwardForce, dy * -forwardForce)
+    elseif direction == "down" then
+        self.body:applyForce(-dx * -forwardForce, dy * forwardForce)
+    elseif direction == "left" then
+        self.body:setAngularVelocity(0)
+        self.body:setAngle(angle - 15 * love.timer.getDelta())
+    elseif direction == "right" then
+        self.body:setAngularVelocity(0)
+        self.body:setAngle(angle + 15 * love.timer.getDelta())
     end
 end
+
 
 

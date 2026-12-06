@@ -11,29 +11,29 @@
 
 menu = {} -- previously: Gamestate.new()
 
-
 function menu:init()
 end
 
 function menu:enter(previous, world)
     self.from = previous
 end
+
 -- function menu:resume()
 -- function menu:leave()
 -- function menu:quit()
 
 function menu:update(dt)
-
 end
+
 -- function menu:threaderror
 -- function menu:lowmemory
 -- function menu:filedropped
 -- function menu:directorydropped
 
 function menu:draw()
-    
     love.graphics.print("Press 'Enter' to start new game", 300, 300)
 end
+
 -- function menu:visible
 -- function menu:focus
 -- function menu:resize
@@ -41,14 +41,15 @@ end
 
 function menu:keypressed(key)
 end
+
 function menu:keyreleased(key)
     if key == "return" then
         Gamestate.switch(game)
     end
 end
+
 -- function menu:textinput
 -- function menu:textedited
-
 -- function menu:mousefocus
 -- function menu:mousemoved
 -- function menu:mousepressed

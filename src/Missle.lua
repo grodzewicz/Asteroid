@@ -1,11 +1,11 @@
 --[[
-    2025
+    2026
                 
     Author: Gregory Rodzewicz
 
-    --Player--
+    --Missle--
 
-    A file to define all of the attributes of the player class. This
+    A file to define all of the attributes of the missle class. This
     file also contains the definitions for all of the classes methods.
 ]]
 
