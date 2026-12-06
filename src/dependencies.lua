@@ -27,19 +27,21 @@ love = require('love') -- Thsi call is not required. Including it for readabilty
 -- hump.class is a small, fast class/prototype implementation with multiple inheritance.
 -- hump.timer offers a simple interface to schedule the execution of functions.
 -- hump.gamestate is a state engine encapsulates independent data and behaviour in a single table.
-Class = require('lib/hump/class')
-Timer = require('lib/hump/timer')
-Gamestate = require('lib/hump/gamestate')
+Class = require('lib.hump.class')
+Timer = require('lib.hump.timer')
+Gamestate = require('lib.hump.gamestate')
 
 -- 
 -- Project code
 -- 
 
 -- Game states --
-require('src/states/Menu')
-require('src/states/Game')
+require('src.states.Menu')
+require('src.states.Game')
 
 -- Classes --
-require('src/Player')
-require('src/Asteroid')
+require('src.Player')
+require('src.Asteroid')
+require('src.Missle')
+
 

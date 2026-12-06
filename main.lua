@@ -1,4 +1,4 @@
-require('src/dependencies')
+require('src.dependencies')
 
 _G.debugging = true
 

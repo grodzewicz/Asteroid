@@ -31,8 +31,8 @@ end
 -- function menu:directorydropped
 
 function menu:draw()
-    love.graphics.print("The current game state is: " .. tostring(Gamestate.current()))
-    love.graphics.print("Press 'Enter' to start new game", 100, 100)
+    
+    love.graphics.print("Press 'Enter' to start new game", 300, 300)
 end
 -- function menu:visible
 -- function menu:focus
