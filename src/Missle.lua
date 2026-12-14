@@ -46,6 +46,7 @@ function Missle:render()
 end
 
 function Missle:destroy()
+    print("Missle:Missle " .. tostring(self.body:getUserData()) .. " Destroyed")
     self.destroyed = true
     self.body:destroy()
 end

@@ -5,8 +5,8 @@
 
     --Menu--
 
-    A file that contains all of the definitions and methods for the gamestate 'Menu'
-    used along with the gamestate library.
+    A file that contains all of the definitions and methods for the gamestate 
+    'Menu' used along with the gamestate library.
 ]]
 
 menu = {} -- previously: Gamestate.new()
@@ -32,6 +32,7 @@ end
 
 function menu:draw()
     love.graphics.print("Press 'Enter' to start new game", 300, 300)
+    love.graphics.print("Press 'Escape' to quit", 300, 320)
 end
 
 -- function menu:visible
@@ -45,6 +46,9 @@ end
 function menu:keyreleased(key)
     if key == "return" then
         Gamestate.switch(game)
+    end
+    if key == "escape" then
+        love.event.quit()
     end
 end
 

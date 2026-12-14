@@ -50,3 +50,10 @@ function love.run()
     end
   end
 end
+
+function printCentered(x, y, text, font)
+  love.graphics.setFont(font)
+  local tW = font:getWidth(text)
+  local tH = font:getHeight(text)
+  love.graphics.print(text, ((love.graphics.getWidth() - tW) / 2) + x, ((love.graphics.getHeight() - tH) / 2) + y )
+end

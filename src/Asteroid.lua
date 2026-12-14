@@ -29,7 +29,7 @@ function Asteroid:init(world, stats, id, x, y) -- Constructor takes a physics wo
     self.body:setAngle(self.angle)
     self.body:setLinearVelocity(math.cos(self.angle) * 100, math.sin(self.angle) * 100)
     self.body:setUserData(self.id)
-    print("Asteroid:Asteroid created with ID: " .. tostring(id) .. " at position (" .. tostring(self.x) .. ", " .. tostring(self.y) .. ") with size " .. tostring(self.size) .. " and health " .. tostring(self.health))
+    --print("Asteroid:Asteroid created with ID: " .. tostring(id) .. " at position (" .. tostring(self.x) .. ", " .. tostring(self.y) .. ") with size " .. tostring(self.size) .. " and health " .. tostring(self.health))
 end
 
 function Asteroid:update(dt, hits)
@@ -40,14 +40,14 @@ function Asteroid:update(dt, hits)
                 self.health = self.health - 1
             end
         end
-        print("Asteroid:Asteroid ID: " .. tostring(self.id) .. " has health: " .. tostring(self.health))
+        --print("Asteroid:Asteroid ID: " .. tostring(self.id) .. " has health: " .. tostring(self.health))
     end
 end
 
 function Asteroid:render()
-    print ("Asteroid:Checking asteroid ID: " .. tostring(self.id) .. " at position (" .. tostring(self.x) .. ", " .. tostring(self.y) .. ") with size " .. tostring(self.size) .. " and health " .. tostring(self.health) .. " and destroyed status: " .. tostring(self.destroyed))
+    --print ("Asteroid:Checking asteroid ID: " .. tostring(self.id) .. " at position (" .. tostring(self.x) .. ", " .. tostring(self.y) .. ") with size " .. tostring(self.size) .. " and health " .. tostring(self.health) .. " and destroyed status: " .. tostring(self.destroyed))
     if not self.destroyed then
-        print ("Drawing asteroid ID: " .. tostring(self.id) .. " at position (" .. tostring(self.x) .. ", " .. tostring(self.y) .. ") with size " .. tostring(self.size) .. " and health " .. tostring(self.health) .. " and destroyed status: " .. tostring(self.destroyed))
+        --print ("Drawing asteroid ID: " .. tostring(self.id) .. " at position (" .. tostring(self.x) .. ", " .. tostring(self.y) .. ") with size " .. tostring(self.size) .. " and health " .. tostring(self.health) .. " and destroyed status: " .. tostring(self.destroyed))
         if self.body:getX() < 0 then
             self.body:setX(love.graphics.getWidth())
         elseif self.body:getX() > love.graphics.getWidth() then
@@ -64,9 +64,9 @@ end
 
 function Asteroid:split()
     if not self.destroyed then
-        print("Asteroid:Checking if asteroid ID: " .. tostring(self.id) .. " can split. Current health: " .. tostring(self.health))
+        --print("Asteroid:Checking if asteroid ID: " .. tostring(self.id) .. " can split. Current health: " .. tostring(self.health))
         if self.health < 1 then
-            print("Asteroid:Asteroid ID: " .. tostring(self.id) .. " is splitting.")
+            --print("Asteroid:Asteroid ID: " .. tostring(self.id) .. " is splitting.")
             self:destroy()
             return true
         else
@@ -76,9 +76,9 @@ function Asteroid:split()
 end
 
 function Asteroid:destroy()
-    print("Asteroid:Destroying asteroid ID: " .. tostring(self.id))
+    --print("Asteroid:Destroying asteroid ID: " .. tostring(self.id))
     self.destroyed = true
-    print("Asteroid:Asteroid ID: " .. tostring(self.id) .. " destroyed. Destroyed status: " .. tostring(self.destroyed))
+    --print("Asteroid:Asteroid ID: " .. tostring(self.id) .. " destroyed. Destroyed status: " .. tostring(self.destroyed))
     self.body:destroy()
 end
 

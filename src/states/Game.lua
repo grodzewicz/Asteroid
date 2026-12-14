@@ -5,8 +5,8 @@
 
     --game--
 
-    A file that contains all of the definitions and methods for the gamestate 'game'
-    used along with the gamestate library.
+    A file that contains all of the definitions and methods for the gamestate
+    'game' used along with the gamestate library.
 ]]
 
 game = {} -- previously: Gamestate.new()
@@ -74,21 +74,20 @@ end
 -- function game:quit()
 
 function game:update(dt)
-    print ("Game:Updating game state. Number of asteroids: " .. tostring(#self.asteroid) .. ", Number of missles: " .. tostring(#self.missle))
+    --print ("Game:Updating game state. Number of asteroids: " .. tostring(#self.asteroid) .. ", Number of missles: " .. tostring(#self.missle))
     self.gWorld:update(dt)
     -- START OPERATIONS FOR PLAYER UPDATES
     if self.player:update(dt, playerHit) then
-        print("Game:Player has been destroyed. Game over.")
+        --print("Game:Player has been destroyed. Game over.")
         playerHit = false -- Reset the playerHit flag after processing the update
         self.player:destroy()
-        Gamestate.switch(gameOver)
-        print("Game:Switching to game over state.")
-        return
+        return Gamestate.switch(gameOver)
+        --print("Game:Switching to game over state.")
     end
     playerHit = false -- Reset the playerHit flag after processing the update
     -- END OPERATIONS FOR PLAYER UPDATES
     -- START OPERATIONS FOR ASTEROID UPDATES AND REMOVAL
-    print("Game:Begin update for asteroids.")
+    --print("Game:Begin update for asteroids.")
     local levelUpTriggered = true
     for i, asteroid in ipairs(self.asteroid) do
         asteroid:update(dt, indexToRemoveAst)
@@ -113,19 +112,17 @@ function game:update(dt)
         indexToRemoveAst[i] = nil
     end
     if levelUpTriggered then
-        print("Game:Level up! All asteroids destroyed.")
-        Gamestate.switch(levelUp, gameLevel)
-        print("Game:Switching to level up state.")
-        return
+        --print("Game:Level up! All asteroids destroyed.")
+        return Gamestate.switch(levelUp, gameLevel)
+        --print("Game:Switching to level up state.")
     end
-    print("Game:End update for asteroids.")
+    --print("Game:End update for asteroids.")
     -- END OPERATIONS FOR ASTEROID UPDATES AND REMOVAL
     -- START OPERATIONS FOR MISSLE UPDATES AND REMOVAL
-    print("Game:Begin update for missles.")
+    --print("Game:Begin update for missles.")
     for i, missle in ipairs(self.missle) do
         if missle:update(dt) then
-            missle.destroyed = true
-            missle.body:destroy()
+            missle:destroy()
         end
     end
     for i = #indexToRemoveMiss, 1, -1 do
@@ -135,7 +132,7 @@ function game:update(dt)
     for i = #indexToRemoveMiss, 1, -1 do
         indexToRemoveMiss[i] = nil
     end
-    print("Game:End update for missles.")
+    --print("Game:End update for missles.")
     -- END OPERATIONS FOR MISSLE UPDATES AND REMOVAL
 end
 
@@ -145,10 +142,11 @@ end
 -- function game:directorydropped
 
 function game:draw()
-    love.graphics.setColor(2/255, 189/255, 89/255)
+    --print ("Game:Drawing game state.")
+    love.graphics.setColor(Green)
     love.graphics.print("The current framerate is: " .. tostring(love.timer.getFPS()) .. " FPS. The number of bodies in the world is: " .. tostring(self.gWorld:getBodyCount()), 10, 10)
-    love.graphics.print("Player Health: " .. tostring(self.player.health) .. "/" .. tostring(self.player.maxHealth) .. ". Player immunity: " .. tostring(self.player.immune) .. ". Immunity Timer: " .. tostring(self.player.immuneTimer), 10, 30)
-    love.graphics.setColor(1,1,1)
+    love.graphics.print("Player Health: " .. tostring(self.player.health) .. "/" .. tostring(self.player.maxHealth) .. ". Player immunity: " .. tostring(self.player.immune) .. ". Immunity Timer: " .. string.format("%.2f", self.player.immuneTimer), 10, 30)
+    love.graphics.setColor(White)
     self.player:render()
     for i, asteroid in ipairs(self.asteroid) do
         asteroid:render()
@@ -164,30 +162,19 @@ end
 -- function game:displayrotated
 
 function game:keypressed(key)
-    if key == "w" then
-        self.player:move("up")
-    elseif key == "s" then
-        self.player:move("down")
-    elseif key == "a" then
-        self.player:move("left")
-    elseif key == "d" then
-        self.player:move("right")
+    if key == "p" then
+        return Gamestate.push(paused)
     elseif key == "space" then
         for i = 1, 1 do
             table.insert(self.missle, missleCount, Missle(self.gWorld, 
-                self.player.body:getX()  + ((4 / 3) * self.player.radius + 2) * math.cos(self.player.body:getAngle() - math.rad(90)), 
-                self.player.body:getY() + ((4 / 3) * self.player.radius + 2) * math.sin(self.player.body:getAngle() - math.rad(90)), 
+                self.player.body:getX()  + ((4 / 3) * self.player.radius + 4) * math.cos(self.player.body:getAngle() - math.rad(90)), 
+                self.player.body:getY() + ((4 / 3) * self.player.radius + 4) * math.sin(self.player.body:getAngle() - math.rad(90)), 
                 self.player.body:getAngle() - math.rad(90), missleCount))
             missleCount = missleCount + 1
         end
     end
 end
 function game:keyreleased(key)
-    if key == "w" then
-        self.player:move("up")
-    elseif key == "s" then
-        self.player:move("down")
-    end
 end
 
 -- function game:textinput

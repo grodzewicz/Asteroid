@@ -5,8 +5,8 @@
 
     --LevelUp--
 
-    A file that contains all of the definitions and methods for the gamestate 'LevelUp'
-    used along with the gamestate library.
+    A file that contains all of the definitions and methods for the gamestate
+    'LevelUp' used along with the gamestate library.
 ]]
 
 levelUp = {} -- previously: Gamestate.new()

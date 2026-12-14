@@ -44,6 +44,15 @@ function Player:update(dt, hit)
     end
     self.x, self.y = self.body:getPosition()
     self.angle = self.body:getAngle()
+    if love.keyboard.isDown("w") then
+        self:move("up")
+    elseif love.keyboard.isDown("s") then
+        self:move("down")
+    elseif love.keyboard.isDown("a") then
+        self:move("left")
+    elseif love.keyboard.isDown("d") then
+        self:move("right")
+    end
     if hit and not self.immune then
         self.health = self.health - 1
         print("Player:Player hit! Health: " .. tostring(self.health))
@@ -60,6 +69,7 @@ function Player:update(dt, hit)
         self.immuneTimer = self.immuneTimer - dt
         if self.immuneTimer <= 0 then
             self.immune = false
+            self.immuneTimer = 0
             print("Player:Player is no longer immune.")
         end
     end
@@ -111,7 +121,7 @@ function Player:move(direction)
     end
     local dx = math.cos(self.body:getAngle() + math.rad(90))
     local dy = math.sin(self.body:getAngle() + math.rad(90))
-    local forwardForce = 500
+    local forwardForce = 200
     local angle = self.body:getAngle()
     if direction == "up" then
         self.body:applyForce(-dx * forwardForce, dy * -forwardForce)
@@ -119,10 +129,10 @@ function Player:move(direction)
         self.body:applyForce(-dx * -forwardForce, dy * forwardForce)
     elseif direction == "left" then
         self.body:setAngularVelocity(0)
-        self.body:setAngle(angle - 15 * love.timer.getDelta())
+        self.body:setAngle(angle - 5 * love.timer.getDelta())
     elseif direction == "right" then
         self.body:setAngularVelocity(0)
-        self.body:setAngle(angle + 15 * love.timer.getDelta())
+        self.body:setAngle(angle + 5 * love.timer.getDelta())
     end
 end
 
