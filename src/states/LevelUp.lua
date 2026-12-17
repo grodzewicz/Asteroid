@@ -17,7 +17,7 @@ function levelUp:init()
 end
 
 function levelUp:enter(previous, level)
-    print ("LevelUp:Entering level up state.")
+    --print ("LevelUp:Entering level up state.")
     self.from = previous
     gameLevel = level + 1
 end
@@ -26,7 +26,10 @@ function levelUp:update(dt)
 end
 
 function levelUp:draw()
-    love.graphics.print("Level Up! Press 'Enter' to continue.", 300, 300)
+    love.graphics.setColor(Cyan)
+    printCentered(0,0, "LEVEL UP!", DefaultLarge)
+    love.graphics.setColor(White)
+    printCentered(0, 48, "Press 'Enter' to continue.", DefaultSmall)
 end
 
 function levelUp:keypressed(key)
@@ -39,6 +42,6 @@ function levelUp:keyreleased(key)
 end
 
 function levelUp:leave()
-    print ("Leaving level up state.")
+    --print ("Leaving level up state.")
 end
 

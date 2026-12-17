@@ -38,7 +38,8 @@ function paused:draw()
     love.graphics.setColor(Maroon)
     printCentered(0, 0, "PAUSED", DefaultLarge)
     love.graphics.setColor(White)
-    printCentered(0, 32, "Press 'ENTER' to resume.", DefaultSmall)
+    printCentered(0, 48, "Press 'ENTER' to resume.", DefaultSmall)
+    printCentered(0, 62, "Press 'Escape' to quit.", DefaultSmall)
 end
 
 function paused:keypressed(key)
@@ -47,6 +48,8 @@ end
 function paused:keyreleased(key)
     if key == "return" then
         Gamestate.pop()
+    elseif key == "escape" then
+        love.event.quit()
     end
 end 
 

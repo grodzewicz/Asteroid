@@ -31,8 +31,9 @@ end
 -- function menu:directorydropped
 
 function menu:draw()
-    love.graphics.print("Press 'Enter' to start new game", 300, 300)
-    love.graphics.print("Press 'Escape' to quit", 300, 320)
+    printCentered(0, -60, "ASTEROID GAME", DefaultLarge)
+    printCentered(0, 0, "Press 'Enter' to start new game", DefaultSmall)
+    printCentered(0, 32, "Press 'Escape' to quit", DefaultSmall)
 end
 
 -- function menu:visible
