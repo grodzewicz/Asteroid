@@ -21,6 +21,7 @@ local indexToRemoveMiss = {}
 local indexToRemoveAst = {}
 local playerHit = false
 local gameLevel = 1
+local playerScore = 0
 
 function game:init()
     self.player = nil
@@ -28,10 +29,11 @@ function game:init()
     self.missle = {}
 end
 
-function game:enter(previous, level)
+function game:enter(previous, level, score)
     print ("Game:Entering game state.")
     self.from = previous
     gameLevel = level or 1
+    playerScore = score or 0
     self.gWorld = love.physics.newWorld(0, 0)
     self.gWorld:setCallbacks(beginContact, endContact, preSolve, postSolve)
     self.player = Player(self.gWorld, shipSize)
@@ -93,15 +95,19 @@ function game:update(dt)
         asteroid:update(dt, indexToRemoveAst)
         if asteroid:split() then
             if asteroid.size == 135 then
+                playerScore = playerScore + 50
                 table.insert(self.asteroid, asteroidCount, Asteroid(self.gWorld, medAsteroid, asteroidCount, asteroid.x + 50, asteroid.y))
                 asteroidCount = asteroidCount + 1
                 table.insert(self.asteroid, asteroidCount, Asteroid(self.gWorld, medAsteroid, asteroidCount, asteroid.x - 50, asteroid.y))
                 asteroidCount = asteroidCount + 1
             elseif asteroid.size == 90 then
+                playerScore = playerScore + 100
                 table.insert(self.asteroid, asteroidCount, Asteroid(self.gWorld, smlAsteroid, asteroidCount, asteroid.x, asteroid.y + 30))
                 asteroidCount = asteroidCount + 1
                 table.insert(self.asteroid, asteroidCount, Asteroid(self.gWorld, smlAsteroid, asteroidCount, asteroid.x, asteroid.y - 30))
                 asteroidCount = asteroidCount + 1
+            else
+                playerScore = playerScore + 150
             end
         end
         if not asteroid.destroyed then
@@ -113,7 +119,7 @@ function game:update(dt)
     end
     if levelUpTriggered then
         --print("Game:Level up! All asteroids destroyed.")
-        return Gamestate.switch(levelUp, gameLevel)
+        return Gamestate.switch(levelUp, gameLevel, playerScore)
         --print("Game:Switching to level up state.")
     end
     --print("Game:End update for asteroids.")
@@ -144,8 +150,11 @@ end
 function game:draw()
     --print ("Game:Drawing game state.")
     love.graphics.setColor(Green)
+    love.graphics.setFont(DefaultSmall)
     love.graphics.print("The current framerate is: " .. tostring(love.timer.getFPS()) .. " FPS. The number of bodies in the world is: " .. tostring(self.gWorld:getBodyCount()), 10, 10)
     love.graphics.print("Player Health: " .. tostring(self.player.health) .. "/" .. tostring(self.player.maxHealth) .. ". Player immunity: " .. tostring(self.player.immune) .. ". Immunity Timer: " .. string.format("%.2f", self.player.immuneTimer), 10, 30)
+    love.graphics.setColor(Silver)
+    printCentered(0, love.graphics.getHeight() / 2 - 26, "SCORE: " .. tostring(playerScore), DefaultLarge)
     love.graphics.setColor(White)
     self.player:render()
     for i, asteroid in ipairs(self.asteroid) do
@@ -171,6 +180,9 @@ function game:keypressed(key)
                 self.player.body:getY() + ((4 / 3) * self.player.radius + 4) * math.sin(self.player.body:getAngle() - math.rad(90)), 
                 self.player.body:getAngle() - math.rad(90), missleCount))
             missleCount = missleCount + 1
+            if playerScore > 0 then
+                playerScore = playerScore -1
+            end
         end
     end
 end
@@ -212,6 +224,7 @@ function beginContact(a, b, coll)
             print("Game:Asteroid hit by bullet. Destroying asteroid and bullet.")
             indexToRemoveMiss[#indexToRemoveMiss + 1] = bodyA
             indexToRemoveAst[#indexToRemoveAst + 1] = bodyB
+            playerScore = playerScore + 5
         end
     elseif isBodyB then
         print("Game:Body B is a bullet.")
@@ -219,6 +232,7 @@ function beginContact(a, b, coll)
             print("Game:Asteroid hit by bullet. Destroying asteroid and bullet.")
             indexToRemoveMiss[#indexToRemoveMiss + 1] = bodyB
             indexToRemoveAst[#indexToRemoveAst + 1] = bodyA
+            playerScore = playerScore + 5
         end
     else if bodyA == "player" or bodyB == "player" then
         print("Game:Player hit by asteroid. Game over.")

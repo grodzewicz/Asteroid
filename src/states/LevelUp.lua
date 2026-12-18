@@ -12,14 +12,16 @@
 levelUp = {} -- previously: Gamestate.new()
 
 local gameLevel = nil
+local playerScore = nil
 
 function levelUp:init()
 end
 
-function levelUp:enter(previous, level)
+function levelUp:enter(previous, level, score)
     --print ("LevelUp:Entering level up state.")
     self.from = previous
     gameLevel = level + 1
+    playerScore = score + 200
 end
 
 function levelUp:update(dt)
@@ -37,7 +39,7 @@ end
 
 function levelUp:keyreleased(key)
     if key == "return" then
-        Gamestate.switch(game, gameLevel)
+        Gamestate.switch(game, gameLevel, playerScore)
     end
 end
 
