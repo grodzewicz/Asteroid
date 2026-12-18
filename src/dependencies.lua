@@ -41,6 +41,7 @@ require('src.states.Game')
 require('src.states.LevelUp')
 require('src.states.GameOver')
 require('src.states.Paused')
+require('src.states.JoyConf')
 
 -- Classes --
 require('src.Player')
@@ -50,4 +51,5 @@ require('src.Missle')
 -- Definition files --
 require('src.Colors') -- Color definitions for the project to set colors in a more readable way.
 require('src.Fonts') -- Font definitions for the project to set fonts in a more readable way.
+require('src.Joystick')
 
