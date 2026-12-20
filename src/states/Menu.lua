@@ -12,7 +12,6 @@
 menu = {} -- previously: Gamestate.new()
 
 local joystickCount = nil
-local joystick = {}
 local pressedButton = "None"
 local axisDir1 = 0
 local axisDir2 = 0 
@@ -24,36 +23,33 @@ function menu:enter(previous, world)
     self.from = previous
     joystickCount = love.joystick.getJoystickCount()
     joysticks = love.joystick.getJoysticks()
-    joystick = joysticks[1]
 end
-
 -- function menu:resume()
 -- function menu:leave()
 -- function menu:quit()
-
 function menu:update(dt)
-    if joystick:isDown(1) then
+    if CurrentJoystick:isDown(1) then
         pressedButton = 1
-    elseif joystick:isDown(2) then
+    elseif CurrentJoystick:isDown(2) then
         pressedButton = 2
-    elseif joystick:isDown(3) then
+    elseif CurrentJoystick:isDown(3) then
         pressedButton = 3
-    elseif joystick:isDown(4) then
+    elseif CurrentJoystick:isDown(4) then
         pressedButton = 4
-    elseif joystick:isDown(5) then
+    elseif CurrentJoystick:isDown(5) then
         pressedButton = 5
-    elseif joystick:isDown(6) then
+    elseif CurrentJoystick:isDown(6) then
         pressedButton = 6
-    elseif joystick:isDown(7) then
+    elseif CurrentJoystick:isDown(7) then
         pressedButton = 7
-    elseif joystick:isDown(8) then
+    elseif CurrentJoystick:isDown(8) then
         pressedButton = 8
-    elseif joystick:isDown(9) then
+    elseif CurrentJoystick:isDown(9) then
         pressedButton = 9
-    elseif joystick:isDown(10) then
+    elseif CurrentJoystick:isDown(10) then
         pressedButton = 10
     end
-    axisDir1, axisDir2 = joystick:getAxes()
+    axisDir1, axisDir2 = CurrentJoystick:getAxes()
 end
 
 -- function menu:threaderror
@@ -66,12 +62,13 @@ function menu:draw()
     printCentered(0, 0, "Press 'Enter' to start new game", DefaultSmall)
     printCentered(0, 32, "Press 'Escape' to quit", DefaultSmall)
     printCentered(0, 64, "Joysticks installed: " .. tostring(joystickCount), DefaultSmall)
-    printCentered(0, 64 + 30, "Joystick name: " .. joystick:getName(), DefaultSmall)
-    printCentered(0, 64 + 60, "Joystick is gamepad: " .. tostring(joystick:isGamepad()), DefaultSmall)
-    printCentered(0, 64 + 90, "Joystick has " .. tostring(joystick:getButtonCount()) .. " buttons.", DefaultSmall)
-    printCentered(0, 64 + 120, "Joystick button number " .. tostring(pressedButton) .. " was pressed.", DefaultSmall)
-    printCentered(0, 64 + 150, "Joystick has " .. tostring(joystick:getAxisCount()) .. " axes.", DefaultSmall)
-    printCentered(0, 64 + 180, "Axis 1 direction is: " .. tostring(axisDir1) .. " Axis 2 direction is: " .. tostring(axisDir2), DefaultSmall)
+    printCentered(0, 64 + 30, "Current joystick name: " .. CurrentJoystick:getName(), DefaultSmall)
+    printCentered(0, 64 + 60, "Currnet joystick GUID: " .. tostring(CurrentJoystick:getGUID()), DefaultSmall)
+    printCentered(0, 64 + 90, "Current joystick is gamepad: " .. tostring(CurrentJoystick:isGamepad()), DefaultSmall)
+    printCentered(0, 64 + 120, "Current joystick has " .. tostring(CurrentJoystick:getButtonCount()) .. " buttons.", DefaultSmall)
+    printCentered(0, 64 + 150, "Current joystick button number " .. tostring(pressedButton) .. " was pressed.", DefaultSmall)
+    printCentered(0, 64 + 180, "Current joystick has " .. tostring(CurrentJoystick:getAxisCount()) .. " axes.", DefaultSmall)
+    printCentered(0, 64 + 210, "Axis 1 direction is: " .. tostring(axisDir1) .. " Axis 2 direction is: " .. tostring(axisDir2), DefaultSmall)
 
 end
 
@@ -89,6 +86,9 @@ function menu:keyreleased(key)
     end
     if key == "escape" then
         love.event.quit()
+    end
+    if key == "c" then
+        Gamestate.push(joySelect)
     end
 end
 
@@ -108,7 +108,7 @@ end
 -- function menu:joystickhat
 
 -- function menu:gamepadaxis
-function menu:gamepadpressed(button)
+function menu:gamepadpressed(joystick, button)
     if button == "a" then
         print("Button 'A' was pressed.")
     elseif button == "b" then

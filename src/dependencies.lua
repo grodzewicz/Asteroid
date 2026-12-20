@@ -42,6 +42,7 @@ require('src.states.LevelUp')
 require('src.states.GameOver')
 require('src.states.Paused')
 require('src.states.JoyConf')
+require('src.states.JoySelect')
 
 -- Classes --
 require('src.Player')

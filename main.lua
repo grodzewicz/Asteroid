@@ -3,6 +3,7 @@ require('src.dependencies')
 _G.debugging = false
 
 function love.load()
+  love.joystick.loadGamepadMappings("lib/gamecontrollerdb.txt")
   Gamestate.registerEvents()
   Gamestate.switch(menu)
 end
