@@ -69,7 +69,7 @@ function menu:draw()
     printCentered(0, 64 + 150, "Current joystick button number " .. tostring(pressedButton) .. " was pressed.", DefaultSmall)
     printCentered(0, 64 + 180, "Current joystick has " .. tostring(CurrentJoystick:getAxisCount()) .. " axes.", DefaultSmall)
     printCentered(0, 64 + 210, "Axis 1 direction is: " .. tostring(axisDir1) .. " Axis 2 direction is: " .. tostring(axisDir2), DefaultSmall)
-
+    printCentered(0, 64 + 240, "Mapping String: " .. CurrentJoystick:getGamepadMappingString(), DefaultSmall)
 end
 
 -- function menu:visible
