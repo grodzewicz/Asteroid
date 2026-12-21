@@ -44,13 +44,13 @@ function Player:update(dt, hit)
     end
     self.x, self.y = self.body:getPosition()
     self.angle = self.body:getAngle()
-    if love.keyboard.isDown("w") then
+    if love.keyboard.isDown("w") or CurrentJoystick:isGamepadDown("dpup") then
         self:move("up")
-    elseif love.keyboard.isDown("s") then
+    elseif love.keyboard.isDown("s") or CurrentJoystick:isGamepadDown("dpdown") then
         self:move("down")
-    elseif love.keyboard.isDown("a") then
+    elseif love.keyboard.isDown("a") or CurrentJoystick:isGamepadDown("dpleft") then
         self:move("left")
-    elseif love.keyboard.isDown("d") then
+    elseif love.keyboard.isDown("d") or CurrentJoystick:isGamepadDown("dpright") then
         self:move("right")
     end
     if hit and not self.immune then

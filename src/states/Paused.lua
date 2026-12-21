@@ -38,8 +38,8 @@ function paused:draw()
     love.graphics.setColor(Maroon)
     printCentered(0, -60, "PAUSED", MonaXBoldXLarge)
     love.graphics.setColor(White)
-    printCentered(0, 32, "Press 'ENTER' to resume.", MonaSmall)
-    printCentered(0, 64, "Press 'Escape' to quit.", MonaSmall)
+    printCentered(0, 32, "Press 'ENTER' on keyboard or 'A' on gamepad to resume.", MonaSmall)
+    printCentered(0, 64, "Press 'Escape' on keyboard or 'B' on gamepad to quit.", MonaSmall)
 end
 
 function paused:keypressed(key)
@@ -52,6 +52,16 @@ function paused:keyreleased(key)
         love.event.quit()
     end
 end 
+
+function paused:gamepadreleased(joystick, button)
+    if joystick:getID() == CurrentJoystick:getID() then
+        if button == "a" then
+            Gamestate.pop()
+        elseif button == "b" then
+            love.event.quit()
+        end
+    end
+end
 
 function paused:leave()
     print ("Leaving paused state.")

@@ -206,7 +206,24 @@ end
 -- function game:joystickhat
 
 -- function game:gamepadaxis
--- function game:gamepadpressed
+function game:gamepadpressed(joystick, button)
+    if joystick:getID() == CurrentJoystick:getID() then
+        if button == "start" then
+            return Gamestate.push(paused)
+        elseif button == "a" then
+            for i = 1, 1 do
+                table.insert(self.missle, missleCount, Missle(self.gWorld, 
+                    self.player.body:getX()  + ((4 / 3) * self.player.radius + 4) * math.cos(self.player.body:getAngle() - math.rad(90)), 
+                    self.player.body:getY() + ((4 / 3) * self.player.radius + 4) * math.sin(self.player.body:getAngle() - math.rad(90)), 
+                    self.player.body:getAngle() - math.rad(90), missleCount))
+                missleCount = missleCount + 1
+                if playerScore > 0 then
+                    playerScore = playerScore -1
+                end
+            end
+        end
+    end
+end
 -- function game:gamepadreleased
 
 -- function game:touchmoved

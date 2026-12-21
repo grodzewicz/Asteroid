@@ -31,7 +31,7 @@ function levelUp:draw()
     love.graphics.setColor(Cyan)
     printCentered(0, -60, "LEVEL UP!", MonaXBoldXLarge)
     love.graphics.setColor(White)
-    printCentered(0, 32, "Press 'Enter' to continue.", MonaSmall)
+    printCentered(0, 32, "Press 'Enter' on keyboard or 'A' on gamepad to continue.", MonaSmall)
 end
 
 function levelUp:keypressed(key)
@@ -40,6 +40,14 @@ end
 function levelUp:keyreleased(key)
     if key == "return" then
         Gamestate.switch(game, gameLevel, playerScore)
+    end
+end
+
+function levelUp:gamepadreleased(joystick, button)
+    if joystick:getID() == CurrentJoystick:getID() then
+        if button == "a" then
+            Gamestate.switch(game, gameLevel, playerScore)
+        end
     end
 end
 

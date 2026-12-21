@@ -26,8 +26,8 @@ function gameOver:draw()
     love.graphics.setColor(Red)
     printCentered(0, -60, "Game Over!", MonaXBoldXLarge)
     love.graphics.setColor(White)
-    printCentered(0, 32, "Press 'Enter' to return to the main menu.", MonaSmall)
-    printCentered(0, 64, "Press 'Escape' to quit.", MonaSmall)
+    printCentered(0, 32, "Press 'Enter' on keyboard or 'A' on gamepad to return to the main menu.", MonaSmall)
+    printCentered(0, 64, "Press 'Escape' on keyboard or 'B' on gamepad to quit.", MonaSmall)
 end
 
 function gameOver:keypressed(key)
@@ -39,7 +39,16 @@ function gameOver:keyreleased(key)
     elseif key == "escape" then
         love.event.quit()
     end
+end
 
+function gameOver:gamepadreleased(joystick, button)
+    if joystick:getID() == CurrentJoystick:getID() then
+        if button == "a" then
+            Gamestate.switch(menu)
+        elseif button == "b" then
+            love.event.quit()
+        end
+    end
 end
 
 function gameOver:leave()

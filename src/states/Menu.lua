@@ -59,8 +59,8 @@ end
 
 function menu:draw()
     printCentered(0, -96, "ASTEROID GAME", MonaXBoldXLarge)
-    printCentered(0, 0, "Press 'Enter' to start new game", MonaSmall)
-    printCentered(0, 32, "Press 'Escape' to quit", MonaSmall)
+    printCentered(0, 0, "Press 'Enter' on keyboard or 'A' on gamepad to start new game", MonaSmall)
+    printCentered(0, 32, "Press 'Escape' on keyboard or 'B' on gamepad to quit", MonaSmall)
     if joystickCount ~= nil and joystickCount > 0 then
         printCentered(0, 64, "Joystick / Gamepad detected press 'C' to setup", MonaSmall)
     end
@@ -104,39 +104,18 @@ end
 
 -- function menu:gamepadaxis
 function menu:gamepadpressed(joystick, button)
-    if button == "a" then
-        print("Button 'A' was pressed.")
-    elseif button == "b" then
-        print("Button 'B' was pressed.")
-    elseif button == "x" then
-        print("Button 'X' was pressed.")
-    elseif button == "y" then
-        print("Button 'Y' was pressed.")
-    elseif button == "back" then
-        print("Button 'BACK' was pressed.")
-    elseif button == "guide" then
-        print("Button 'GUIDE' was pressed.")
-    elseif button == "start" then
-        print("Button 'START' was pressed.")
-    elseif button == "leftstick" then
-        print("Button 'LEFT STICK' was pressed.")
-    elseif button == "rightstick" then
-        print("Button 'RIGHT STICK' was pressed.")
-    elseif button == "leftshoulder" then
-        print("Button 'LEFT SHOULDER' was pressed.")
-    elseif button == "rightshoulder" then
-        print("Button 'RIGHT SHOULDER' was pressed.")
-    elseif button == "dpup" then
-        print("Direction Pad 'UP' was pressed.")
-    elseif button == "dpdown" then
-        print("Direction Pad 'DOWN' was pressed.")
-    elseif button == "dpleft" then
-        print("Direction Pad 'LEFT' was pressed.")
-    elseif button == "dpright" then
-        print("Direction Pad 'RIGHT' was pressed.")
+end
+
+function menu:gamepadreleased(joystick, button)
+    if joystick:getID() == CurrentJoystick:getID() then
+        if button == "a" then
+            Gamestate.switch(game)
+        elseif button == "b" then
+            love.event.quit()
+        end
     end
 end
--- function menu:gamepadreleased
+
 
 -- function menu:touchmoved
 -- function menu:touchpressed
