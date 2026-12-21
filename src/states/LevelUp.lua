@@ -29,9 +29,9 @@ end
 
 function levelUp:draw()
     love.graphics.setColor(Cyan)
-    printCentered(0,0, "LEVEL UP!", DefaultLarge)
+    printCentered(0, -60, "LEVEL UP!", MonaXBoldXLarge)
     love.graphics.setColor(White)
-    printCentered(0, 48, "Press 'Enter' to continue.", DefaultSmall)
+    printCentered(0, 32, "Press 'Enter' to continue.", MonaSmall)
 end
 
 function levelUp:keypressed(key)

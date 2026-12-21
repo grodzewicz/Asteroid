@@ -58,18 +58,13 @@ end
 -- function menu:directorydropped
 
 function menu:draw()
-    printCentered(0, -60, "ASTEROID GAME", DefaultLarge)
-    printCentered(0, 0, "Press 'Enter' to start new game", DefaultSmall)
-    printCentered(0, 32, "Press 'Escape' to quit", DefaultSmall)
-    printCentered(0, 64, "Joysticks installed: " .. tostring(joystickCount), DefaultSmall)
-    printCentered(0, 64 + 30, "Current joystick name: " .. CurrentJoystick:getName(), DefaultSmall)
-    printCentered(0, 64 + 60, "Currnet joystick GUID: " .. tostring(CurrentJoystick:getGUID()), DefaultSmall)
-    printCentered(0, 64 + 90, "Current joystick is gamepad: " .. tostring(CurrentJoystick:isGamepad()), DefaultSmall)
-    printCentered(0, 64 + 120, "Current joystick has " .. tostring(CurrentJoystick:getButtonCount()) .. " buttons.", DefaultSmall)
-    printCentered(0, 64 + 150, "Current joystick button number " .. tostring(pressedButton) .. " was pressed.", DefaultSmall)
-    printCentered(0, 64 + 180, "Current joystick has " .. tostring(CurrentJoystick:getAxisCount()) .. " axes.", DefaultSmall)
-    printCentered(0, 64 + 210, "Axis 1 direction is: " .. tostring(axisDir1) .. " Axis 2 direction is: " .. tostring(axisDir2), DefaultSmall)
-    printCentered(0, 64 + 240, "Mapping String: " .. CurrentJoystick:getGamepadMappingString(), DefaultSmall)
+    printCentered(0, -96, "ASTEROID GAME", MonaXBoldXLarge)
+    printCentered(0, 0, "Press 'Enter' to start new game", MonaSmall)
+    printCentered(0, 32, "Press 'Escape' to quit", MonaSmall)
+    if joystickCount ~= nil and joystickCount > 0 then
+        printCentered(0, 64, "Joystick / Gamepad detected press 'C' to setup", MonaSmall)
+    end
+
 end
 
 -- function menu:visible

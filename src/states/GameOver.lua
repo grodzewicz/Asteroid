@@ -24,10 +24,10 @@ end
 
 function gameOver:draw()
     love.graphics.setColor(Red)
-    printCentered(0, 0, "Game Over!", DefaultLarge)
+    printCentered(0, -60, "Game Over!", MonaXBoldXLarge)
     love.graphics.setColor(White)
-    printCentered(0, 48, "Press 'Enter' to return to the main menu.", DefaultSmall)
-    printCentered(0, 62, "Press 'Escape' to quit.", DefaultSmall)
+    printCentered(0, 32, "Press 'Enter' to return to the main menu.", MonaSmall)
+    printCentered(0, 64, "Press 'Escape' to quit.", MonaSmall)
 end
 
 function gameOver:keypressed(key)

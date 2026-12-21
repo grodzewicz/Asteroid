@@ -36,10 +36,10 @@ function paused:draw()
     love.graphics.setColor(rgba)
     love.graphics.rectangle("fill", 0, 0, W, H)
     love.graphics.setColor(Maroon)
-    printCentered(0, 0, "PAUSED", DefaultLarge)
+    printCentered(0, -60, "PAUSED", MonaXBoldXLarge)
     love.graphics.setColor(White)
-    printCentered(0, 48, "Press 'ENTER' to resume.", DefaultSmall)
-    printCentered(0, 62, "Press 'Escape' to quit.", DefaultSmall)
+    printCentered(0, 32, "Press 'ENTER' to resume.", MonaSmall)
+    printCentered(0, 64, "Press 'Escape' to quit.", MonaSmall)
 end
 
 function paused:keypressed(key)

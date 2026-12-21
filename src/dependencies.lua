@@ -16,7 +16,8 @@
 
 -- http://love2d.org
 -- Love is a framework you can use to make 2D games using LUA code
-love = require('love') -- Thsi call is not required. Including it for readabilty
+love = require('love') -- This call is not required. Including it for readabilty
+utf8 = require('utf8') -- 
 
 -- 
 -- Libraries
@@ -53,4 +54,6 @@ require('src.Missle')
 require('src.Colors') -- Color definitions for the project to set colors in a more readable way.
 require('src.Fonts') -- Font definitions for the project to set fonts in a more readable way.
 require('src.Joystick')
+
+
 
