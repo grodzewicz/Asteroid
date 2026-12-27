@@ -28,28 +28,30 @@ end
 -- function menu:leave()
 -- function menu:quit()
 function menu:update(dt)
-    if CurrentJoystick:isDown(1) then
-        pressedButton = 1
-    elseif CurrentJoystick:isDown(2) then
-        pressedButton = 2
-    elseif CurrentJoystick:isDown(3) then
-        pressedButton = 3
-    elseif CurrentJoystick:isDown(4) then
-        pressedButton = 4
-    elseif CurrentJoystick:isDown(5) then
-        pressedButton = 5
-    elseif CurrentJoystick:isDown(6) then
-        pressedButton = 6
-    elseif CurrentJoystick:isDown(7) then
-        pressedButton = 7
-    elseif CurrentJoystick:isDown(8) then
-        pressedButton = 8
-    elseif CurrentJoystick:isDown(9) then
-        pressedButton = 9
-    elseif CurrentJoystick:isDown(10) then
-        pressedButton = 10
+    if joystickCount ~= nil and joystickCount > 0 then
+        if CurrentJoystick:isDown(1) then
+            pressedButton = 1
+        elseif CurrentJoystick:isDown(2) then
+            pressedButton = 2
+        elseif CurrentJoystick:isDown(3) then
+            pressedButton = 3
+        elseif CurrentJoystick:isDown(4) then
+            pressedButton = 4
+        elseif CurrentJoystick:isDown(5) then
+            pressedButton = 5
+        elseif CurrentJoystick:isDown(6) then
+            pressedButton = 6
+        elseif CurrentJoystick:isDown(7) then
+            pressedButton = 7
+        elseif CurrentJoystick:isDown(8) then
+            pressedButton = 8
+        elseif CurrentJoystick:isDown(9) then
+            pressedButton = 9
+        elseif CurrentJoystick:isDown(10) then
+            pressedButton = 10
+        end
+        axisDir1, axisDir2 = CurrentJoystick:getAxes()
     end
-    axisDir1, axisDir2 = CurrentJoystick:getAxes()
 end
 
 -- function menu:threaderror
@@ -82,7 +84,7 @@ function menu:keyreleased(key)
     if key == "escape" then
         love.event.quit()
     end
-    if key == "c" then
+    if key == "c" and joystickCount > 0 then
         Gamestate.push(joySelect)
     end
 end

@@ -43,7 +43,7 @@ function joySelect:draw()
     love.graphics.setFont(MonaSmall)
     love.graphics.print("Navigate: " .. utf8.char(0x2191) .. " " .. utf8.char(0x2044) .. " " .. utf8.char(0x2193), 28, boxStart + 15)
     love.graphics.print("Select: 'RETURN'", 28 + 301 + 10, boxStart + 15)
-    love.graphics.print("Configure: 'C'", 28 + 602 + 20, boxStart + 15)
+    love.graphics.print("Select & Configure: 'C'", 28 + 602 + 20, boxStart + 15)
     love.graphics.print("Go Back: 'ESCAPE'", 28 + 903 + 30, boxStart + 15)
     love.graphics.setFont(DefaultSmall)
     boxStart = boxStart + 58
@@ -116,6 +116,8 @@ function joySelect:keyreleased(key)
     if key == "return" then
         setJoystick(selectedJoy)
     end
-
-    
+    if key == "c" then
+        setJoystick(selectedJoy)
+        return Gamestate.push(joyConf)
+    end
 end
