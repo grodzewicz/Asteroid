@@ -104,7 +104,7 @@ function joyConf:update(dt)
         end
     elseif assigning == "complete" then
         if confirm then
-            mapgamepad(assignAccel, assignDecel, assignLeftTurn, assignRightTurn, assignAccept, assignCancel, assignStart)
+            mapgamepad(assignAccel, assignDecel, assignLeftTurn, assignRightTurn, assignAccept, assignCancel, assignPause)
             Gamestate.pop()
         end
     end
